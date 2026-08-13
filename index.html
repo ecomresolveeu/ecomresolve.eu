@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcomResolve — European customer operations for e-commerce brands</title>
+<meta name="description" content="Customer service, returns processing and dispute management in Europe for international e-commerce brands. You stay the seller; we run your European front end.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23103f3c'/%3E%3Cpath d='M20 13h-5v22h5M28 13h5v22h-5' stroke='%23fff' stroke-width='4.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='24' r='4.2' fill='%23c8703a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0f1c1b; --ink2:#31423f; --muted:#697b78; --line:#e3eae8;
+  --bg:#ffffff; --bg2:#f6f9f8; --accent:#103f3c; --accent2:#e7f0ee; --sand:#c8703a;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+a{color:inherit}
+h1,h2,h3{line-height:1.18;letter-spacing:-.03em}
+h2{font-size:29px;font-weight:700;margin-bottom:14px}
+h3{font-size:17px;font-weight:700}
+p{color:var(--ink2)}
+.lead{font-size:18px;color:var(--muted)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:16px;height:2px;background:var(--sand);border-radius:2px;flex:none}
+section{padding:76px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-size:18px;text-decoration:none}
+.mark{width:28px;height:28px;flex:none;display:block}
+.logo .wm{font-weight:800;letter-spacing:-.045em}
+.logo .wm span{font-weight:500;color:var(--muted)}
+.navlinks{display:flex;gap:28px;font-size:14.5px;color:var(--ink2)}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:11px 20px;border-radius:8px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--accent)}
+.btn:hover{background:#0a2e2c}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--bg2)}
+@media(max-width:820px){.navlinks{display:none}}
+
+/* hero */
+.hero{padding:92px 0 78px;border-top:none}
+.hero h1{font-size:52px;font-weight:800;max-width:23ch;margin-bottom:22px}
+.hero .lead{max-width:56ch;font-size:19px}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.facts{display:flex;gap:40px;margin-top:52px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.fact strong{display:block;font-size:21px;font-weight:700;letter-spacing:-.025em}
+.fact span{font-size:13.5px;color:var(--muted)}
+@media(max-width:700px){.hero h1{font-size:36px}}
+
+/* grid cards */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:880px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}
+section.alt .card{background:#fff}
+.card h3{margin-bottom:9px}
+.card p{font-size:15px}
+.icon{width:34px;height:34px;border-radius:9px;background:var(--accent2);display:flex;align-items:center;justify-content:center;margin-bottom:15px;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.02em}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:0;margin-top:8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:none}
+.step .n{counter-increment:s;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700;color:var(--sand);background:#fff}
+.step .n:before{content:counter(s)}
+.step h3{margin-bottom:5px}
+.step p{font-size:15px}
+
+/* list */
+ul.check{list-style:none;display:grid;gap:11px;margin-top:6px}
+ul.check li{padding-left:26px;position:relative;font-size:15px;color:var(--ink2)}
+ul.check li:before{content:"";position:absolute;left:2px;top:8px;width:9px;height:5px;border-left:2px solid var(--sand);border-bottom:2px solid var(--sand);transform:rotate(-45deg)}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.k{width:34%;color:var(--muted)}
+
+/* note */
+.note{background:var(--accent2);border:1px solid #d4e3e0;border-radius:12px;padding:20px 22px;font-size:15px;color:var(--ink2)}
+.note strong{color:var(--ink)}
+
+/* legal */
+.legal{font-size:14.5px}
+.legal h3{margin:26px 0 8px;font-size:16px}
+.legal p,.legal li{font-size:14.5px;color:var(--ink2)}
+.legal ul{margin:8px 0 0 20px}
+.legal li{margin-bottom:6px}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:14px;overflow:hidden}
+summary{cursor:pointer;padding:18px 22px;font-weight:650;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;color:var(--muted);font-weight:400}
+details[open] summary:after{content:"–"}
+details .body{padding:0 22px 22px}
+
+/* contact */
+.contactbox{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start}
+@media(max-width:880px){.contactbox{grid-template-columns:1fr}}
+
+footer{padding:44px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.frow a{text-decoration:none}
+.frow a:hover{color:var(--accent)}
+.fnav{display:flex;gap:22px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#103f3c"/><path d="M20 14h-4.5v20H20M28 14h4.5v20H28" stroke="#fff" stroke-width="4.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#c8703a"/></svg><span class="wm">Ecom<span>Resolve</span></span></a>
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#who">Who it's for</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#company">Company</a>
+      </div>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">European customer operations</div>
+    <h1>You stay the seller. We run your European front end.</h1>
+    <p class="lead">Customer service, returns and disputes for international e-commerce brands selling into Europe and Switzerland — without setting up your own entity, office or returns address.</p>
+    <div class="cta">
+      <a class="btn" href="#contact">Request a proposal</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>German · English</strong><span>Native-language support</span></div>
+      <div class="fact"><strong>EU &amp; Switzerland</strong><span>Including Swiss returns handling</span></div>
+      <div class="fact"><strong>You keep the brand</strong><span>Your customers, your data, your contract</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Three things, done properly</h2>
+    <p class="lead" style="max-width:60ch;margin-bottom:34px">Most brands selling into Europe lose customers not on price, but on the parts that happen after checkout.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon">CS</div>
+        <h3>Customer service</h3>
+        <p>Email, contact form and phone in German and English. We answer as your brand, within your tone and policies, on your service-level targets — not as an anonymous call centre.</p>
+      </div>
+      <div class="card">
+        <div class="icon">RE</div>
+        <h3>Returns processing</h3>
+        <p>A European returns address, inspection and disposition, refunds and exchanges processed to your rules. Swiss returns handled locally instead of being shipped back overseas.</p>
+      </div>
+      <div class="card">
+        <div class="icon">DP</div>
+        <h3>Disputes &amp; chargebacks</h3>
+        <p>Chargeback responses assembled and filed on time, evidence collected from your order and delivery records, recurring dispute causes reported back so they stop happening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Your European operations, without a European company</h2>
+    <p class="lead" style="max-width:62ch;margin-bottom:26px">You remain the seller of record throughout. We operate the customer-facing side on your behalf under a written agency agreement.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n"></div>
+        <div>
+          <h3>We agree scope and service levels</h3>
+          <p>Which markets, which languages, response times, returns rules, refund authority and escalation paths. Everything we will do on your behalf is written down before we start.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div>
+          <h3>We plug into your systems</h3>
+          <p>Your helpdesk, shop backend and order data. We work inside your tools where possible, so your records stay yours and nothing has to be migrated.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div>
+          <h3>We handle the customer side</h3>
+          <p>Enquiries, complaints, returns and disputes are answered in the customer's language, in your name, to the standards we agreed.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n"></div>
+        <div>
+          <h3>You get reporting, not surprises</h3>
+          <p>Monthly reporting on volumes, response times, return reasons and dispute outcomes — including what is going wrong and what we suggest changing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <div class="eyebrow">Who it's for</div>
+    <h2>Built for brands that sell into Europe from somewhere else</h2>
+    <div class="grid g2" style="margin-top:26px">
+      <div>
+        <ul class="check">
+          <li>You are based in the US, UK or elsewhere and sell into the German-speaking market or Switzerland.</li>
+          <li>Your customers email in German and nobody on your team answers in German.</li>
+          <li>Returns are going back across the Atlantic, or simply not being handled.</li>
+          <li>Chargebacks are being lost on deadline rather than on merit.</li>
+          <li>You are not ready to incorporate a European company, hire staff and rent an address.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <strong>Where we are not the right fit.</strong><br>
+        We do not warehouse or ship goods — we work alongside your fulfilment provider, not instead of one. We do not take title to your inventory, and we do not represent buyers. We onboard a limited number of clients and decline categories we cannot service properly, including products that are restricted or prohibited in the markets we cover.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>Priced on the work, not on your revenue</h2>
+    <p class="lead" style="max-width:60ch;margin-bottom:26px">Every engagement is quoted individually against the agreed scope. As a guide:</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Customer service</h3>
+        <p style="margin-top:8px">Monthly retainer based on expected ticket volume and languages, with a per-ticket rate beyond the included band.</p>
+      </div>
+      <div class="card">
+        <h3>Returns</h3>
+        <p style="margin-top:8px">Per return processed, plus a monthly fee for the European returns address and reporting.</p>
+      </div>
+      <div class="card">
+        <h3>Disputes</h3>
+        <p style="margin-top:8px">Per dispute handled, with a reduced rate where we also handle the underlying customer service.</p>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:15px">No setup fee. One month's notice on either side after an initial three-month term.</p>
+  </div>
+</section>
+
+<section id="company">
+  <div class="wrap">
+    <div class="eyebrow">Company</div>
+    <h2>Ecomresolve OÜ</h2>
+    <p class="lead" style="max-width:60ch;margin-bottom:22px">An Estonian private limited company providing outsourced customer operations to e-commerce businesses. Registered and operating from Tallinn.</p>
+    <div class="grid g2">
+      <div>
+        <table>
+          <tr><td class="k">Legal name</td><td>Ecomresolve OÜ</td></tr>
+          <tr><td class="k">Legal form</td><td>Osaühing (private limited company), Estonia</td></tr>
+          <tr><td class="k">Registered office</td><td>Ahtri 12, 15551 Tallinn, Estonia</td></tr>
+          <tr><td class="k">Registry code</td><td>17574828</td></tr>
+          <tr><td class="k">VAT number</td><td>Not VAT registered</td></tr>
+          <tr><td class="k">Email</td><td><a href="mailto:ecomresolve.eu@gmail.com">ecomresolve.eu@gmail.com</a></td></tr>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">How we work</h3>
+        <p style="font-size:15px;margin-bottom:12px">We act for the seller side only. We do not act for both buyer and seller in the same transaction, and we do not operate a marketplace.</p>
+        <p style="font-size:15px;margin-bottom:12px">Client data remains the client's property. We use it solely to deliver the agreed services and never for our own commercial purposes or for other clients.</p>
+        <p style="font-size:15px">Payment processing, where applicable, is carried out through licensed third-party payment providers. Ecomresolve OÜ does not hold a payment services licence and does not provide payment services in its own right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="legal">
+  <div class="wrap">
+    <div class="eyebrow">Legal</div>
+    <h2>Terms, privacy and policies</h2>
+    <p class="lead" style="max-width:60ch;margin-bottom:26px">Summary versions below. The binding terms for any engagement are those set out in the signed service and agency agreement.</p>
+
+    <details id="terms">
+      <summary>Terms of Service</summary>
+      <div class="body legal">
+        <h3>1. Parties and scope</h3>
+        <p>These terms govern services provided by Ecomresolve OÜ, Ahtri 12, 15551 Tallinn, Estonia ("EcomResolve") to business clients ("Client"). They apply in addition to the individually signed service agreement, which prevails in the event of conflict. Services are provided to businesses only; EcomResolve does not contract with consumers.</p>
+        <h3>2. Services</h3>
+        <p>EcomResolve provides outsourced customer operations, which may include customer service, returns processing and dispute and chargeback management, and — where expressly agreed — acting as the Client's commercial agent for the sale of goods to end customers. The precise scope, service levels and markets are set out in the service agreement.</p>
+        <h3>3. Status of the parties</h3>
+        <p>The Client remains the seller of record in respect of all sales to end customers. EcomResolve acts on behalf of the Client (seller side) only and does not act on behalf of end customers. EcomResolve does not take title to goods and does not operate a marketplace.</p>
+        <h3>4. Payments</h3>
+        <p>Where the service agreement provides for it, EcomResolve collects customer payments as the Client's commercial agent through licensed third-party payment providers and remits them to the Client in accordance with the agreed settlement cycle, less agreed fees. Refunds and chargebacks are debited in the first instance to EcomResolve and recovered from the Client under the service agreement. EcomResolve does not hold a payment services licence and does not provide payment services in its own right.</p>
+        <h3>5. Fees and invoicing</h3>
+        <p>Fees are as set out in the service agreement. Invoices are issued monthly and payable within 14 days. Fees are exclusive of VAT where applicable. Where EcomResolve collects payments on the Client's behalf, agreed fees may be set off against amounts due to the Client.</p>
+        <h3>6. Client obligations</h3>
+        <p>The Client warrants that the goods it sells may lawfully be offered and delivered in the markets served, that its product information and claims comply with applicable law, and that it holds all required authorisations. The Client shall provide accurate order, delivery and product information and reasonable access to the systems required to deliver the services.</p>
+        <h3>7. Data</h3>
+        <p>All customer and order data supplied by or generated for the Client remains the property of the Client. EcomResolve processes it solely to provide the agreed services, does not use it for its own commercial purposes, and does not disclose it to other clients or third parties except as required to deliver the services or by law. See the Privacy Policy.</p>
+        <h3>8. Confidentiality</h3>
+        <p>Each party shall keep confidential all non-public information of the other party, during the engagement and after it ends, and shall impose equivalent obligations on its personnel and subcontractors.</p>
+        <h3>9. Liability</h3>
+        <p>EcomResolve is liable for intent and gross negligence without limitation. For slight negligence, liability is limited to foreseeable damage typical of this type of contract and, in aggregate per contract year, to the fees paid by the Client in the preceding twelve months. Liability for death, personal injury or under mandatory law remains unaffected.</p>
+        <h3>10. Term and termination</h3>
+        <p>Engagements run for an initial term of three months and continue thereafter until terminated by either party on one month's written notice, unless the service agreement provides otherwise. Either party may terminate for material breach not remedied within 30 days of written notice.</p>
+        <h3>11. Governing law and jurisdiction</h3>
+        <p>These terms are governed by Estonian law. The courts of Tallinn, Estonia have exclusive jurisdiction, without prejudice to mandatory provisions.</p>
+      </div>
+    </details>
+
+    <details id="privacy">
+      <summary>Privacy Policy</summary>
+      <div class="body legal">
+        <h3>Controller</h3>
+        <p>Ecomresolve OÜ, Ahtri 12, 15551 Tallinn, Estonia. Contact: <a href="mailto:ecomresolve.eu@gmail.com">ecomresolve.eu@gmail.com</a>.</p>
+        <h3>Our two roles</h3>
+        <p><strong>As processor.</strong> When we handle customer service, returns and disputes for a client, we process end-customer data on that client's instructions. The client is the controller; we act under a data processing agreement pursuant to Art. 28 GDPR. End customers should direct requests to the client, and we will forward any we receive.</p>
+        <p><strong>As controller.</strong> We are the controller for data about our business contacts and website visitors.</p>
+        <h3>What we process as controller</h3>
+        <ul>
+          <li>Contact and company details you provide when enquiring, and the content of that correspondence — to respond and to enter into a contract (Art. 6(1)(b) and (f) GDPR).</li>
+          <li>Server log data (IP address, time, page requested, user agent) — to operate and secure the site (Art. 6(1)(f) GDPR).</li>
+        </ul>
+        <h3>Cookies and tracking</h3>
+        <p>This website sets no advertising or analytics cookies and embeds no third-party trackers.</p>
+        <h3>Recipients</h3>
+        <p>We use service providers for hosting, email, helpdesk software and, where applicable, payment processing. Each is bound by a data processing agreement. We do not sell personal data. Where processing takes place outside the EEA, it is based on adequacy decisions or standard contractual clauses.</p>
+        <h3>Retention</h3>
+        <p>Enquiry data is retained for up to 24 months after last contact. Data processed for clients is retained per the relevant data processing agreement. Statutory retention periods (in particular accounting records) remain unaffected.</p>
+        <h3>Your rights</h3>
+        <p>You have the right of access, rectification, erasure, restriction, data portability and objection, and the right to lodge a complaint with a supervisory authority — in Estonia, the Andmekaitse Inspektsioon (Estonian Data Protection Inspectorate).</p>
+      </div>
+    </details>
+
+    <details id="refunds">
+      <summary>Refund and cancellation policy</summary>
+      <div class="body legal">
+        <h3>Our services</h3>
+        <p>EcomResolve invoices business clients monthly in arrears for services delivered. Where a service has not been delivered as agreed, the Client may raise the invoice within 14 days of receipt and we will correct or credit it. Engagements may be terminated as set out in the Terms of Service; prepaid amounts covering periods after termination are refunded pro rata.</p>
+        <h3>End-customer refunds</h3>
+        <p>Where we process returns or refunds on a client's behalf, we apply that client's published returns and refund policy. The contract for the goods is between the end customer and our client, who remains the seller of record. End customers should consult the returns policy of the shop they purchased from and may contact us at the address given there.</p>
+        <h3>Chargebacks</h3>
+        <p>Where we manage disputes for a client, we respond within the card scheme deadlines using the evidence available. Scheme decisions are made by the issuing bank and are outside our control.</p>
+      </div>
+    </details>
+
+    <details id="imprint">
+      <summary>Imprint</summary>
+      <div class="body legal">
+        <p><strong>Ecomresolve OÜ</strong><br>
+        Ahtri 12<br>
+        15551 Tallinn<br>
+        Estonia</p>
+        <p style="margin-top:12px">Registry code: 17574828<br>
+        VAT number: not VAT registered<br>
+        Email: <a href="mailto:ecomresolve.eu@gmail.com">ecomresolve.eu@gmail.com</a></p>
+        <p style="margin-top:12px">Responsible for content: Ecomresolve OÜ, address as above.</p>
+        <p style="margin-top:12px">Ecomresolve OÜ does not hold a payment services licence. Any payment processing referred to on this website is carried out by licensed third-party payment providers.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contactbox">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Tell us what's breaking</h2>
+        <p class="lead" style="max-width:48ch">Send us your markets, your monthly order volume and where things currently go wrong. We'll come back with a scope and a price, or tell you we're not the right fit.</p>
+        <div class="cta">
+          <a class="btn" href="mailto:ecomresolve.eu@gmail.com">ecomresolve.eu@gmail.com</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px">Ecomresolve OÜ</h3>
+        <table>
+          <tr><td class="k">Address</td><td>Ahtri 12<br>15551 Tallinn<br>Estonia</td></tr>
+          <tr><td class="k">Email</td><td><a href="mailto:ecomresolve.eu@gmail.com">ecomresolve.eu@gmail.com</a></td></tr>
+          <tr><td class="k">Hours</td><td>Mon–Fri, 09:00–17:00 CET</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div>© 2026 Ecomresolve OÜ · Ahtri 12, 15551 Tallinn, Estonia</div>
+    <div class="fnav">
+      <a href="#terms">Terms</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#refunds">Refunds</a>
+      <a href="#imprint">Imprint</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('footer .fnav a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el&&el.tagName==='DETAILS'){el.open=true;}
+  });
+});
+</script>
+</body>
+</html>
