@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What your Swiss customer pays at the door: import fee check for non-EU brands | Ecomresolve</title>
+<meta name="description" content="Free check for brands shipping to Switzerland from the US, Canada, Australia, UK or Asia: Swiss import VAT, the CHF 5 waiver and the Swiss Post clearance fee your customer pays at the door. With official sources.">
+<!-- Mara, cycle 50 (2026-12-10). Lead magnet for Stage 2. All figures from official/carrier pages cited below,
+     checked 2026-12-09 (docs/research-ch-carrier-ddp.md). Re-check post.ch + bazg.admin.ch before changing numbers.
+     No Ecomresolve prices on this page. General information, not tax advice. -->
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f6f6f6;color:#222;line-height:1.5}
+ header{background:#103f3c;color:#fff;padding:16px 24px}header a{color:#fff;text-decoration:none;font-weight:700}
+ main{max-width:760px;margin:24px auto;background:#fff;padding:24px 28px;border-radius:8px}
+ h1{font-size:1.6em;line-height:1.25;margin-top:0}h2{font-size:1.2em;margin-top:28px}
+ label{display:block;margin:14px 0 4px;font-weight:600}
+ input,select{font-size:1em;padding:8px;width:100%;max-width:320px;box-sizing:border-box}
+ table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:7px 0;border-bottom:1px solid #eee}td.r{text-align:right;white-space:nowrap}
+ .total td{font-weight:700;border-top:2px solid #222}
+ .box{background:#f1f6f5;border-left:4px solid #103f3c;padding:12px 16px;margin:18px 0}
+ .warn{background:#fff4e5;border-left-color:#c8703a}
+ small,.src{color:#555;font-size:.88em}
+ .cta{display:inline-block;margin-top:8px;background:#c8703a;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none}
+ footer{max-width:760px;margin:0 auto 40px;font-size:.8em;color:#555;padding:0 24px}
+</style>
+</head>
+<body>
+<header><a href="/">Ecomresolve</a></header>
+<main>
+<h1>What does your Swiss customer pay at the door?</h1>
+<p>If you ship to Switzerland from outside the EU with a normal postal service (USPS, Canada Post, Australia Post, Royal Mail and others), Swiss Post usually collects import VAT <em>plus a clearance fee</em> from your customer before handing over the parcel. Enter a typical order to see what that adds up to.</p>
+
+<form id="f" onsubmit="return false">
+ <label for="v">Order value in CHF (goods + shipping charged to the customer)</label>
+ <input id="v" type="number" min="0" step="0.05" value="79">
+ <label for="r">Product type</label>
+ <select id="r">
+  <option value="0.081">Most goods (clothing, cosmetics, gear, electronics): VAT 8.1%</option>
+  <option value="0.026">Food, food supplements, books: VAT 2.6%</option>
+ </select>
+ <label for="d">Customs duty in CHF (optional)</label>
+ <input id="d" type="number" min="0" step="0.05" value="0">
+ <small>Industrial goods (customs tariff chapters 25–97, e.g. clothing) carry no Swiss duty since 1 January 2024. Food is charged by gross weight; look up the rate in <a href="https://www.tares.ch">Tares</a>. Leave 0 if unsure.</small>
+</form>
+
+<table id="out"></table>
+<div id="verdict" class="box"></div>
+
+<h2>How this is calculated</h2>
+<ul>
+ <li><strong>Import VAT</strong> = 8.1% or 2.6% of the order value incl. shipping and any duty. Swiss customs does not levy tax amounts of up to CHF 5. That means no VAT up to about CHF 62 of order value at 8.1%, or about CHF 193 at 2.6%. Duty is assessed separately: duty under CHF 5 is not levied either.</li>
+ <li><strong>Swiss Post clearance fee</strong> for parcels from outside the EU: CHF 16.00 + 3% of the goods value (incl. shipping and duty), max. CHF 70, plus 8.1% VAT on the fee. Nothing is charged if the import charges are under CHF 5. The customer gets CHF 1.50 off when paying online. Extra fees can apply for inspections (CHF 20) or goods under non-customs rules such as food controls (CHF 13).</li>
+ <li><strong>Express couriers</strong> (DHL, UPS, FedEx) charge their own clearance fees, and those differ. You can usually avoid the doorstep charge by booking duties-paid-by-sender (e.g. DHL "Duty Tax Paid"), but then the carrier bills you, so your price has to cover it.</li>
+</ul>
+<p class="src">Sources (checked 9 December 2026): Federal Office for Customs and Border Security BAZG, <a href="https://www.bazg.admin.ch/en/receipt-of-letters-and-parcels">Receipt of letters and parcels</a> and <a href="https://www.bazg.admin.ch/en/abolition-industrial-tariffs-january-2024">Abolition of industrial tariffs</a>; Swiss Post, <a href="https://www.post.ch/de/empfangen/importverzollung">Importverzollung</a> and <a href="https://www.post.ch/de/geschaeftsloesungen/export-import-und-verzollung/import/faq-import-zoll-und-mwst">FAQ Import, Zoll und MWST</a>; DHL Express Switzerland, <a href="https://mydhl.express.dhl/ch/en/ship/customs-services.html">Customs services</a>. Carriers can change fees at any time. This page is general information, not tax or customs advice. Rounding by customs and carriers can differ by a few centimes.</p>
+
+<h2>Why it matters</h2>
+<p>Charges at the door that the customer did not see at checkout come up again and again in public shopper complaints and forums. Some customers simply refuse the parcel. If your orders sit just above the CHF 5 limit, the clearance fee can be larger than the tax itself.</p>
+
+<div class="box">
+<strong>What we are piloting:</strong> a Swiss sales page your shop links to. The customer pays one all-in CHF price with TWINT, the Swiss mobile payment app, and nothing is due at the door. Ecomresolve OÜ is the seller, and you ship as usual. We are testing it with one brand and taking a short waitlist.<br>
+<a class="cta" href="/demo/twint-checkout.html">See the demo page</a>
+&nbsp; <a href="mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist">Join the waitlist by email</a>
+</div>
+
+<h2 lang="de">Kurz auf Deutsch</h2>
+<p lang="de">Pakete aus Nicht-EU-Ländern per Post: Die Schweizerische Post verlangt vom Empfänger die Einfuhr-MWST (8,1 % bzw. 2,6 %, Beträge bis CHF 5 werden nicht erhoben) plus CHF 16.– + 3 % des Warenwerts (max. CHF 70.–, zzgl. MWST). Der Rechner oben zeigt den Betrag für eine typische Bestellung. Allgemeine Information, keine Steuerberatung. <a href="/demo/twint-checkout.html?lang=de">Demo des TWINT-Checkouts ansehen</a></p>
+</main>
+<footer>Ecomresolve OÜ · Ahtri tn 12, 15551 Tallinn, Estonia · reg. 17574828 · ecomresolve.eu@gmail.com · <a href="/#imprint">Imprint</a> · <a href="/#privacy">Privacy</a> · <a href="/">ecomresolve.eu</a></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = x => "CHF " + x.toFixed(2);
+  function calc() {
+    const v = Math.max(0, parseFloat($("v").value) || 0);
+    const r = parseFloat($("r").value);
+    let duty = Math.max(0, parseFloat($("d").value) || 0);
+    if (duty < 5) duty = 0;                         // BAZG: duty under CHF 5 not levied
+    const base = v + duty;                          // assessment basis incl. shipping + duty
+    let vat = Math.round(base * r * 20) / 20;       // to 0.05 (approximation)
+    if (vat <= 5) vat = 0;                          // BAZG: tax amounts up to CHF 5 not levied
+    const levied = vat + duty;
+    let fee = 0;
+    if (levied >= 5) fee = Math.min(70, 16 + 0.03 * base) * 1.081;   // Swiss Post, non-EU origin, + 8.1% VAT
+    const total = levied + fee;
+    $("out").innerHTML =
+      `<tr><td>Import VAT (${(r * 100).toFixed(1)}%)</td><td class="r">${fmt(vat)}</td></tr>` +
+      `<tr><td>Customs duty</td><td class="r">${fmt(duty)}</td></tr>` +
+      `<tr><td>Swiss Post clearance fee incl. VAT</td><td class="r">${fmt(fee)}</td></tr>` +
+      `<tr class="total"><td>Your customer pays at the door</td><td class="r">${fmt(total)}</td></tr>`;
+    const pct = v > 0 ? Math.round(total / v * 100) : 0;
+    const el = $("verdict");
+    if (total === 0) {
+      el.className = "box";
+      el.textContent = "Nothing is due at the door for this order: the import charges stay under the CHF 5 limit, so Swiss customs levies nothing and Swiss Post charges no fee.";
+    } else {
+      el.className = "box warn";
+      el.textContent = `Your customer pays ${fmt(total)} on top of the ${fmt(v)} they paid you, about ${pct}% extra, before they can open the parcel. ${fee > vat ? "Most of it is the clearance fee, not the tax." : ""}`;
+    }
+  }
+  ["v", "r", "d"].forEach(id => $(id).addEventListener("input", calc));
+  calc();
+})();
+</script>
+</body>
+</html>
