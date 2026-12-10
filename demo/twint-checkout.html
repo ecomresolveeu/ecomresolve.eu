@@ -4,123 +4,256 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Demo: Swiss TWINT checkout by Ecomresolve</title>
-<!-- Demo only (Mara, cycle 49). Fictional example brand + example prices, no backend, no payment.
-     Mirrors site/checkout-app/public/index.html (catalogue mode, all_in_only pilot rule) so brands can see
-     what their Swiss customers would see. Keep in sync when the real checkout changes. -->
+<title>Demo checkout · Northwind Nutrition (fictional example brand)</title>
+<!-- DEMO (Mara, cycle 51, brand-first redesign per Fabian 2026-12-10). Same template as
+     site/checkout-app/public/index.html + the ER_CHECKOUT demo block below. Fictional brand + example prices, no backend,
+     no payment; prices computed in the browser with pricing.js (copy of the checkout's priceOrder). Keep in sync. -->
 <style>
- :root{--primary:#1f3a2e;--accent:#e4002b}
- body{font-family:system-ui,sans-serif;margin:0;background:#f6f6f6;color:#222}
- .demo{background:#fff4c2;border-bottom:1px solid #e0c96b;padding:10px 24px;font-size:.92em}
- .demo a{color:#222}
- header{background:var(--primary);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:16px}
- header .logo{font-weight:700;background:#fff;color:var(--primary);padding:4px 8px;border-radius:4px}
- header .lang{margin-left:auto;color:#fff;font-size:.9em}
- main{max-width:720px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
- .seller{border:2px solid var(--accent);padding:12px;border-radius:6px;margin-bottom:20px}
- table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px solid #eee}td.r{text-align:right;white-space:nowrap}
- .total td{font-weight:700;border-top:2px solid #222}
- label{display:block;margin:14px 0 2px;font-size:.95em}
- button{margin-top:20px;width:100%;padding:14px;background:var(--accent);color:#fff;border:0;border-radius:6px;font-size:1.1em;cursor:pointer}
- button:disabled{opacity:.5;cursor:default}
- footer{max-width:720px;margin:0 auto 40px;font-size:.8em;color:#555;padding:0 24px}
- small{color:#666}.err{color:#b00020}.info{color:#1f3a2e}
- .brandnote{max-width:720px;margin:0 auto 24px;font-size:.9em;color:#333;padding:0 24px}
+ :root{--primary:#111;--accent:#e4002b;--bg:#fff;--surface:#fff;--text:#1a1a1a;--muted:#6b6b6b;--radius:14px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-heading:var(--font)}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+ .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+ .demo{background:#fff8d6;border-bottom:1px solid #eadb9a;font-size:.82rem;padding:8px 20px;text-align:center;color:#333}
+ .demo a{color:#333}
+ header.shop{background:var(--surface);border-bottom:1px solid rgba(0,0,0,.08)}
+ .hd{display:flex;align-items:center;gap:16px;min-height:68px}
+ .brand{display:flex;align-items:center;text-decoration:none;color:var(--primary);font-family:var(--font-heading);font-weight:700;font-size:1.3rem;letter-spacing:.01em}
+ .brand img{height:36px;width:auto;display:block}
+ .hdr-r{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.85rem;color:var(--muted)}
+ .hdr-r a{color:var(--text);text-decoration:none}
+ .hdr-r a:hover{text-decoration:underline}
+ .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;padding-top:36px;padding-bottom:40px;align-items:start}
+ .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--accent);font-weight:700;margin:0 0 6px}
+ h1{font-family:var(--font-heading);color:var(--primary);font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.15;margin:0 0 8px}
+ .lede{color:var(--muted);margin:0 0 24px}
+ .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+ .prod,.summary{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.05)}
+ .prod{padding:14px;display:flex;flex-direction:column;gap:10px}
+ .thumb{aspect-ratio:4/3;border-radius:calc(var(--radius) - 4px);background:var(--primary);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:2.4rem;font-weight:700;overflow:hidden}
+ .thumb img{width:100%;height:100%;object-fit:cover}
+ .prod h3{font-size:1rem;line-height:1.3;margin:0;font-weight:600}
+ .pdesc{font-size:.84rem;color:var(--muted);margin:3px 0 0}
+ .price{font-weight:700;margin:0}
+ .ship{display:block;font-size:.76rem;color:var(--muted);font-weight:400}
+ .qty{display:flex;align-items:center;border:1px solid rgba(0,0,0,.16);border-radius:999px;width:max-content;margin-top:auto}
+ .qty button{width:44px;height:40px;border:0;background:none;font-size:1.25rem;line-height:1;cursor:pointer;color:var(--text);border-radius:999px}
+ .qty button:disabled{opacity:.3;cursor:default}
+ .qty output{min-width:28px;text-align:center;font-weight:600}
+ .summary{padding:22px;position:sticky;top:20px}
+ h2{font-family:var(--font-heading);font-size:1.15rem;margin:0 0 12px;color:var(--primary)}
+ table{width:100%;border-collapse:collapse;font-size:.92rem}
+ td{padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07);vertical-align:top}
+ td.r{text-align:right;white-space:nowrap;padding-left:12px}
+ tr.total td{font-weight:700;border-bottom:0;padding-top:12px;font-size:1rem}
+ .empty{color:var(--muted);font-size:.9rem;margin:0}
+ .terms{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--muted);margin:16px 0 0;cursor:pointer}
+ .terms input{margin:2px 0 0;width:18px;height:18px;flex:none;accent-color:#000}
+ .terms a,.by a,.foot a{color:inherit}
+ .pay{margin-top:16px;width:100%;height:54px;border:0;border-radius:10px;background:#000;color:#fff;font:600 1.05rem var(--font);cursor:pointer}
+ .pay:disabled{opacity:.3;cursor:default}
+ .by{font-size:.74rem;color:#8a8a8a;text-align:center;margin:10px 0 0}
+ .fine{font-size:.76rem;color:var(--muted);margin:16px 0 0}
+ .msg{font-size:.85rem;color:#b00020;margin:10px 0 0}
+ .msg:empty{display:none}
+ .msg.info{color:var(--primary)}
+ .foot{border-top:1px solid rgba(0,0,0,.08);padding-top:18px;padding-bottom:40px;font-size:.74rem;color:#8a8a8a}
+ .foot p{margin:0 0 6px}
+ .brandnote{max-width:1080px;margin:0 auto 28px;padding:0 20px;font-size:.86rem;color:#444}
+ .brandnote div{background:#f3f3f3;border-radius:10px;padding:14px 16px}
+ @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:22px}.summary{position:static}}
+ @media(max-width:480px){.cards{grid-template-columns:1fr}.prod{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .thumb{width:76px;aspect-ratio:1;font-size:1.6rem}.pinfo{flex:1;min-width:0}.qty{margin-top:0;margin-left:auto}
+  .hdr-r .region{display:none}}
 </style>
 </head>
 <body>
-<div class="demo" id="demobar"></div>
-<header><span class="logo">Example Brand</span><span data-t="head"></span><a class="lang" id="langswitch" href="#"></a></header>
-<main>
- <div class="seller"><strong data-t="seller"></strong>, Ahtri tn 12, 15551 Tallinn, Estonia (reg. 17574828).<br>
- <span data-t="buyfrom"></span> Example Brand.</div>
- <h2 data-t="products"></h2>
- <table id="catalog"></table>
- <p><small data-t="pricenote"></small></p>
- <h2 data-t="order"></h2>
- <table id="order"></table>
- <p><small data-t="note"></small></p>
- <label><input type="checkbox" id="terms"> <span data-t="terms"></span></label>
- <button id="buy" disabled data-t="button"></button>
- <p id="msg" class="err"></p>
- <p><small data-t="redirect"></small></p>
+<div class="demo" id="demobar" hidden></div>
+<header class="shop"><div class="wrap hd"><a class="brand" id="brandlink"><span id="logo"></span></a>
+ <div class="hdr-r"><span class="region" data-t="region"></span><a id="back" hidden></a><a id="langswitch" href="#"></a></div></div></header>
+<main class="wrap grid">
+ <section>
+  <p class="eyebrow" data-t="eyebrow"></p>
+  <h1 data-t="title"></h1>
+  <p class="lede" id="lede"></p>
+  <div id="catalog" class="cards"></div>
+  <p class="fine" id="pricenote"></p>
+ </section>
+ <aside class="summary">
+  <h2 data-t="order"></h2>
+  <div id="order"></div>
+  <p id="msg" class="msg"></p>
+  <label class="terms"><input type="checkbox" id="terms"> <span id="termslabel"></span></label>
+  <button id="buy" class="pay" disabled data-t="button"></button>
+  <p class="by" id="byline"></p>
+  <p class="fine" data-t="note"></p>
+ </aside>
 </main>
-<div class="brandnote" data-t="brandnote"></div>
-<footer>Ecomresolve OÜ · Ahtri tn 12, 15551 Tallinn, Estonia · reg. 17574828 · ecomresolve.eu@gmail.com · <a href="/#company">Imprint</a> · <a href="/">ecomresolve.eu</a></footer>
+<div class="brandnote" id="brandnote" hidden></div>
+<footer class="wrap foot"><p id="sellerline"></p><p id="footlinks"></p></footer>
 <script>
-(() => {
-  // Fictional example products and prices (CHF incl. VAT). Not a real brand, not our price list.
-  const P = [
-    { sku: "D1", en: "Example protein bars, box of 12", de: "Beispiel-Proteinriegel, Box à 12", price: 34.90 },
-    { sku: "D2", en: "Example vitamin D3 drops, 30 ml", de: "Beispiel-Vitamin-D3-Tropfen, 30 ml", price: 19.90 },
-    { sku: "D3", en: "Example electrolyte mix, 500 g", de: "Beispiel-Elektrolytmischung, 500 g", price: 29.90 }
-  ];
-  const SHIP = 9.90;
-  // Pilot rule (all_in_only): no order on which Swiss import VAT/duty would be levied. Food VAT 2.6 %, CHF 5 waiver
-  // -> refuse from about CHF 192 goods + shipping (simplified for the demo; real checkout computes per SKU incl. duty).
-  const LIMIT = 192;
-  const q = new URLSearchParams(location.search), ql = (q.get("lang") || "").toLowerCase();
+// ---- demo config (the only difference to the real checkout page) ----
+window.ER_CHECKOUT = {
+  demo: true, brand: "northwind", brandJson: "brands/northwind.json", pricing: "./pricing.js",
+  text: {
+    en: {
+      demobar: '<strong>Demo</strong> · Fictional example brand and example prices. Nothing is ordered or paid. This is how a brand’s Swiss TWINT checkout page looks when Ecomresolve runs it. <a href="/">ecomresolve.eu</a> · <a href="?lang=de">Deutsch</a>',
+      brandnote: '<strong>How it works for the brand:</strong> the brand links to this page from its shop (e.g. “Pay with TWINT – Switzerland”). The page carries the brand’s logo, colours and fonts. Ecomresolve OÜ is the seller on this page and buys the goods from the brand at an agreed supply price; the brand ships the order as usual. Its own checkout, cards and PayPal stay unchanged. Interested? Email <a href="mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist">ecomresolve.eu@gmail.com</a> with “TWINT checkout pilot” and your shop URL.',
+      demodone: "Demo: in the live checkout this button opens TWINT (via Stripe). Nothing was ordered or paid." },
+    de: {
+      demobar: '<strong>Demo</strong> · Fiktive Beispielmarke und Beispielpreise. Es wird nichts bestellt und nichts bezahlt. So sieht die Schweizer TWINT-Checkout-Seite einer Marke aus, wenn Ecomresolve sie betreibt. <a href="/">ecomresolve.eu</a> · <a href="?lang=en">English</a>',
+      brandnote: '<strong>So funktioniert es für die Marke:</strong> Die Marke verlinkt diese Seite aus ihrem Shop (z. B. „Mit TWINT bezahlen – Schweiz“). Die Seite trägt Logo, Farben und Schrift der Marke. Verkäuferin auf dieser Seite ist Ecomresolve OÜ; sie kauft die Ware zu einem vereinbarten Lieferpreis bei der Marke ein, die Marke versendet wie gewohnt. Ihr eigener Checkout, Karte und PayPal bleiben unverändert. Interesse? E-Mail an <a href="mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist">ecomresolve.eu@gmail.com</a> mit „TWINT checkout pilot“ und Ihrer Shop-URL.',
+      demodone: "Demo: Im echten Checkout öffnet dieser Button TWINT (über Stripe). Es wurde nichts bestellt oder bezahlt." }
+  }
+};
+</script>
+<script>
+(async () => {
+  const C = window.ER_CHECKOUT || {}; // demo config (website/demo); empty in the real checkout
+  const q = new URLSearchParams(location.search);
+  const brand = C.demo ? C.brand : (q.get("b") || "").toLowerCase();
+  const items = (q.get("items") || "").split(",").filter(Boolean).map(s => {
+    const [sku, qty] = s.split(":"); return { sku, qty: Number(qty || 1) };
+  });
+  const ql = (q.get("lang") || "").toLowerCase();
   const lang = ql === "de" || ql === "en" ? ql : ((navigator.language || "en").startsWith("de") ? "de" : "en");
   const T = {
-    en: {
-      demobar: '<strong>Demo.</strong> Example brand and example prices. No order is placed and no payment is taken. This shows what a Swiss customer sees on the TWINT sales page Ecomresolve runs for a brand. <a href="/">Back to ecomresolve.eu</a>',
-      head: "Swiss TWINT checkout", seller: "Seller: Ecomresolve OÜ",
-      buyfrom: "You are buying from Ecomresolve OÜ. The goods are supplied and shipped by",
-      products: "Products", order: "Your order", total: "Total incl. all taxes and fees",
-      pricenote: "Prices in CHF. Shipping to Switzerland incl. customs clearance is charged once per order. Price + shipping is the final price: during the pilot we only accept orders on which no Swiss import VAT or duty is levied (amounts under CHF 5 per parcel are not collected by Swiss customs), so nothing is added and nothing is due at the door.",
-      note: "Delivery address and phone are entered on the next page.",
-      terms: "I accept the Terms of Sale of Ecomresolve OÜ and have read the returns and privacy information. (Linked in the live checkout.)",
-      button: "Buy from Ecomresolve OÜ and pay with TWINT", redirect: "You will be redirected to TWINT (via Stripe).",
-      plusship: "+ shipping {s} per order", empty: "Please choose at least one product.",
+    en: { region: "Delivery to Switzerland · CHF", eyebrow: "Switzerland · TWINT", title: "Order with delivery to Switzerland",
+      lede_allin: "Prices in CHF. Pay with TWINT. Nothing more to pay at the door.", lede: "Prices in CHF. Pay with TWINT.",
+      order: "Your order", total: "Total incl. all taxes and fees",
+      note: "Next step: delivery address, then payment with TWINT (via Stripe).",
+      terms: 'I accept the <a href="/terms-of-sale.html" target="_blank">Terms of Sale</a> of the seller, Ecomresolve OÜ, and have read the <a href="/terms-of-sale.html#returns" target="_blank">returns</a> and <a href="/privacy.html" target="_blank">privacy</a> information.',
+      terms_plain: "I accept the Terms of Sale of the seller, Ecomresolve OÜ, and have read the returns and privacy information.",
+      button: "Pay with TWINT", by: "Checkout & TWINT payment by Ecomresolve OÜ (seller of record)",
+      seller: "Seller: Ecomresolve OÜ, Ahtri tn 12, 15551 Tallinn, Estonia · Reg. no. 17574828 · ecomresolve.eu@gmail.com · Goods supplied and shipped by {b}.",
+      invalid: "This order link is not valid. Please go back to the shop.", accept: "Please accept the Terms of Sale first.",
+      failed: "Payment could not be started. Please try again later.", back: "Back to shop",
+      pricenote: "Prices in CHF. Shipping to Switzerland incl. customs clearance is charged once per order. Swiss import VAT (2.6% food, 8.1% other goods) and any duty are only levied when they reach CHF 5 per parcel; if so, they are shown as a separate line before you pay and are included in your total.",
+      pricenote_allin: "Prices in CHF. Shipping to Switzerland incl. customs clearance is charged once per order. Price + shipping is the final price: during the pilot we only accept orders on which no Swiss import VAT or duty is levied (amounts under CHF 5 per parcel are not collected by Swiss customs), so nothing is added and nothing is due at the door.",
+      plusship: "+ shipping {s} per order",
       split: "During the pilot, this checkout only accepts orders on which no Swiss import VAT or duty is levied. Please reduce the quantity.",
-      accept: "Please accept the Terms of Sale first.",
-      demodone: "Demo: in the live checkout this button opens TWINT via Stripe. Nothing was ordered or paid.",
-      brandnote: "<strong>What the brand does:</strong> put a link such as “Pay with TWINT (Switzerland)” in its shop. Ecomresolve OÜ is the seller on this page and buys the goods from the brand at an agreed supply price. The brand ships the order as usual; its own checkout, card and PayPal stay unchanged. Interested? Email <a href=\"mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist\">ecomresolve.eu@gmail.com</a> with “TWINT checkout pilot” and your shop URL.",
-      other: "Deutsch" },
-    de: {
-      demobar: '<strong>Demo.</strong> Beispielmarke und Beispielpreise. Es wird nichts bestellt und nichts bezahlt. So sehen Schweizer Kundinnen und Kunden die TWINT-Verkaufsseite, die Ecomresolve für eine Marke betreibt. <a href="/">Zurück zu ecomresolve.eu</a>',
-      head: "Schweizer TWINT-Checkout", seller: "Verkäuferin: Ecomresolve OÜ",
-      buyfrom: "Sie kaufen bei Ecomresolve OÜ. Die Ware wird geliefert und versandt von",
-      products: "Produkte", order: "Ihre Bestellung", total: "Total inkl. aller Steuern und Gebühren",
-      pricenote: "Preise in CHF. Der Versand in die Schweiz inkl. Verzollung wird einmal pro Bestellung berechnet. Preis + Versand ist der Endpreis: Während des Piloten nehmen wir nur Bestellungen an, auf denen keine Schweizer Einfuhr-MWST und kein Zoll erhoben wird (Beträge unter CHF 5 pro Sendung erhebt der Zoll nicht). Es kommt nichts dazu, und an der Tür ist nichts zu bezahlen.",
-      note: "Lieferadresse und Telefon geben Sie auf der nächsten Seite ein.",
-      terms: "Ich akzeptiere die AGB der Ecomresolve OÜ und habe die Informationen zur Rückgabe und zum Datenschutz gelesen. (Im echten Checkout verlinkt.)",
-      button: "Bei Ecomresolve OÜ kaufen und mit TWINT bezahlen", redirect: "Sie werden zu TWINT (über Stripe) weitergeleitet.",
-      plusship: "zzgl. Versand {s} pro Bestellung", empty: "Bitte wählen Sie mindestens ein Produkt.",
+      empty: "Choose at least one product.",
+      limit: "Pilot limit: goods + shipping max. CHF {x} per order. Please reduce the quantity.",
+      fterms: ["Terms of Sale", "/terms-of-sale.html"], fpriv: ["Privacy", "/privacy.html"], fimp: "Imprint", other: "Deutsch" },
+    de: { region: "Lieferung in die Schweiz · CHF", eyebrow: "Schweiz · TWINT", title: "Bestellen mit Lieferung in die Schweiz",
+      lede_allin: "Preise in CHF. Bezahlen mit TWINT. An der Tür ist nichts mehr zu bezahlen.", lede: "Preise in CHF. Bezahlen mit TWINT.",
+      order: "Ihre Bestellung", total: "Total inkl. aller Steuern und Gebühren",
+      note: "Nächster Schritt: Lieferadresse, dann Zahlung mit TWINT (über Stripe).",
+      terms: 'Ich akzeptiere die <a href="/agb.html" target="_blank">AGB</a> der Verkäuferin Ecomresolve OÜ und habe die Informationen zur <a href="/agb.html#rueckgabe" target="_blank">Rückgabe</a> und zum <a href="/datenschutz.html" target="_blank">Datenschutz</a> gelesen.',
+      terms_plain: "Ich akzeptiere die AGB der Verkäuferin Ecomresolve OÜ und habe die Informationen zur Rückgabe und zum Datenschutz gelesen.",
+      button: "Mit TWINT bezahlen", by: "Checkout & TWINT-Zahlung durch Ecomresolve OÜ (Verkäuferin)",
+      seller: "Verkäuferin: Ecomresolve OÜ, Ahtri tn 12, 15551 Tallinn, Estland · Registernr. 17574828 · ecomresolve.eu@gmail.com · Die Ware wird von {b} geliefert und versandt.",
+      invalid: "Dieser Bestelllink ist ungültig. Bitte gehen Sie zurück zum Shop.", accept: "Bitte akzeptieren Sie zuerst die AGB.",
+      failed: "Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es später erneut.", back: "Zurück zum Shop",
+      pricenote: "Preise in CHF. Der Versand in die Schweiz inkl. Verzollung wird einmal pro Bestellung berechnet. Schweizer Einfuhr-MWST (2,6 % Lebensmittel, 8,1 % übrige Waren) und allfällige Zölle werden erst ab CHF 5 pro Sendung erhoben; dann erscheinen sie vor der Bezahlung als eigene Zeile und sind im Gesamtbetrag enthalten.",
+      pricenote_allin: "Preise in CHF. Der Versand in die Schweiz inkl. Verzollung wird einmal pro Bestellung berechnet. Preis + Versand ist der Endpreis: Während des Piloten nehmen wir nur Bestellungen an, auf denen keine Schweizer Einfuhr-MWST und kein Zoll erhoben wird (Beträge unter CHF 5 pro Sendung erhebt der Zoll nicht). Es kommt nichts dazu, und an der Tür ist nichts zu bezahlen.",
+      plusship: "zzgl. Versand {s} pro Bestellung",
       split: "Während des Piloten nimmt dieser Checkout nur Bestellungen an, auf denen keine Schweizer Einfuhr-MWST und kein Zoll erhoben wird. Bitte reduzieren Sie die Menge.",
-      accept: "Bitte akzeptieren Sie zuerst die AGB.",
-      demodone: "Demo: Im echten Checkout öffnet dieser Button TWINT über Stripe. Es wurde nichts bestellt oder bezahlt.",
-      brandnote: "<strong>Was die Marke tut:</strong> einen Link wie „Mit TWINT bezahlen (Schweiz)“ in ihren Shop setzen. Verkäuferin auf dieser Seite ist Ecomresolve OÜ; sie kauft die Ware zu einem vereinbarten Lieferpreis bei der Marke ein. Die Marke versendet wie gewohnt; ihr eigener Checkout, Karte und PayPal bleiben unverändert. Interesse? E-Mail an <a href=\"mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist\">ecomresolve.eu@gmail.com</a> mit „TWINT checkout pilot“ und Ihrer Shop-URL.",
-      other: "English" }
+      empty: "Wählen Sie mindestens ein Produkt.",
+      limit: "Pilot-Limite: Ware + Versand max. CHF {x} pro Bestellung. Bitte reduzieren Sie die Menge.",
+      fterms: ["AGB", "/agb.html"], fpriv: ["Datenschutz", "/datenschutz.html"], fimp: "Impressum", other: "English" }
   }[lang];
+  Object.assign(T, (C.text || {})[lang] || {});
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const chf = r => "CHF " + (r / 100).toFixed(2);
   document.documentElement.lang = lang;
-  const html = new Set(["demobar", "brandnote"]);
-  document.querySelectorAll("[data-t]").forEach(e => { if (html.has(e.dataset.t)) e.innerHTML = T[e.dataset.t]; else e.textContent = T[e.dataset.t]; });
-  document.getElementById("demobar").innerHTML = T.demobar;
-  const ls = document.getElementById("langswitch"); ls.textContent = T.other; ls.href = "?lang=" + (lang === "de" ? "en" : "de");
-  const chf = x => "CHF " + x.toFixed(2);
-  const msg = document.getElementById("msg"), buy = document.getElementById("buy"), orderEl = document.getElementById("order");
-  const sel = {};
-  const opts = Array.from({ length: 11 }, (_, k) => `<option value="${k}">${k}</option>`).join("");
-  document.getElementById("catalog").innerHTML = P.map(p =>
-    `<tr><td>${p[lang]}</td><td class="r">${chf(p.price)}<br><small>${T.plusship.replace("{s}", chf(SHIP))}</small></td>` +
-    `<td class="r"><select data-sku="${p.sku}" aria-label="qty">${opts}</select></td></tr>`).join("");
-  const refresh = () => {
-    msg.className = "err"; msg.textContent = ""; buy.disabled = true;
-    const lines = P.filter(p => sel[p.sku] > 0).map(p => ({ name: p[lang], qty: sel[p.sku], sum: p.price * sel[p.sku] }));
-    if (!lines.length) { orderEl.innerHTML = ""; msg.textContent = T.empty; return; }
-    const total = lines.reduce((a, l) => a + l.sum, 0) + SHIP;
-    if (total >= LIMIT) { orderEl.innerHTML = ""; msg.textContent = T.split; return; }
-    orderEl.innerHTML = lines.map(l => `<tr><td>${l.name} × ${l.qty}</td><td class="r">${chf(l.sum)}</td></tr>`).join("") +
-      `<tr><td>${lang === "de" ? "Versand in die Schweiz inkl. Verzollung" : "Shipping to Switzerland incl. customs clearance"}</td><td class="r">${chf(SHIP)}</td></tr>` +
-      `<tr class="total"><td>${T.total}</td><td class="r">${chf(total)}</td></tr>`;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[e.dataset.t]);
+  if (C.demo) { $("demobar").innerHTML = T.demobar; $("demobar").hidden = false;
+    $("brandnote").innerHTML = `<div>${T.brandnote}</div>`; $("brandnote").hidden = false; }
+  const links = !C.demo; // the demo has no Terms/Privacy pages of its own
+  $("termslabel").innerHTML = links ? T.terms : esc(T.terms_plain);
+  const lnk = (t, h) => links ? `<a href="${h}" target="_blank">${esc(t)}</a>` : esc(t);
+  $("byline").innerHTML = `${esc(T.by)} · ${lnk(T.fterms[0], T.fterms[1])}`;
+  $("footlinks").innerHTML = [lnk(T.fterms[0], T.fterms[1]), lnk(T.fpriv[0], T.fpriv[1]),
+    `<a href="https://ecomresolve.eu/#imprint">${esc(T.fimp)}</a>`].join(" · ");
+  const ls = $("langswitch"); ls.textContent = T.other;
+  const setSwitch = params => { const s = new URLSearchParams(params); s.set("lang", lang === "de" ? "en" : "de"); ls.href = "?" + s.toString(); };
+  setSwitch(location.search);
+  const msg = $("msg"), buy = $("buy"), orderEl = $("order");
+  const say = (t, info) => { msg.className = info ? "msg info" : "msg"; msg.textContent = t || ""; };
+
+  let cfg;
+  try {
+    cfg = await fetch(C.demo ? C.brandJson : `/brands/${encodeURIComponent(brand)}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+  } catch (e) { say(T.invalid); $("sellerline").textContent = T.seller.replace("{b}", "—"); return; }
+
+  // Theme (only safe values: hex colours, plain font stacks, https or /brands/ image paths)
+  const th = Object.assign({ primary: cfg.colour_primary, accent: cfg.colour_accent, logo_url: cfg.logo }, cfg.theme || {});
+  const root = document.documentElement.style;
+  const col = v => /^#[0-9a-fA-F]{3,8}$/.test(v || "") ? v : "";
+  const font = v => /^[A-Za-z0-9 ,"'-]{1,200}$/.test(v || "") ? v : "";
+  const img = v => /^(https:\/\/[^\s"'<>]+|\/?brands\/[a-z0-9-]+\.(svg|png|webp|jpe?g))$/.test(v || "") ? v : "";
+  [["--primary", col(th.primary)], ["--accent", col(th.accent)], ["--bg", col(th.background)], ["--surface", col(th.surface)],
+   ["--text", col(th.text)], ["--muted", col(th.muted)], ["--font", font(th.font)], ["--font-heading", font(th.font_heading) || font(th.font)],
+   ["--radius", /^\d{1,2}px$/.test(th.radius || "") ? th.radius : ""]].forEach(([k, v]) => v && root.setProperty(k, v));
+  document.title = `${cfg.brand_name} · ${T.title}`;
+  $("logo").innerHTML = img(th.logo_url) ? `<img alt="${esc(cfg.brand_name)}" src="${esc(img(th.logo_url))}">` : esc(cfg.brand_name);
+  if (/^https:\/\//.test(cfg.shop_url || "")) { $("brandlink").href = cfg.shop_url; const b = $("back"); b.href = cfg.shop_url; b.textContent = "← " + T.back; b.hidden = false; }
+  $("sellerline").textContent = T.seller.replace("{b}", cfg.brand_name);
+  const allin = cfg.all_in_only === true;
+  $("lede").textContent = allin ? T.lede_allin : T.lede;
+  $("pricenote").textContent = allin ? T.pricenote_allin : T.pricenote;
+
+  // Pricing: real checkout = server (functions/api/checkout.js). Demo = the same priceOrder() copied to website/demo/pricing.js.
+  const pricing = C.demo ? await import(C.pricing) : null;
+  const post = body => pricing ? Promise.resolve(body.quote ? pricing.priceOrder(cfg, body.items, body.lang) : { demo: true })
+    : fetch("/api/checkout", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)}).then(r => r.json());
+
+  // Catalogue mode (cycle 43): the customer picks products HERE (Shopify ToS 4.5: no cart hand-off from Shopify stores).
+  // ?items= only pre-selects (cancel_url, test links). TEST-* SKUs hidden unless pre-selected or ?test=1.
+  const known = new Set((cfg.products || []).map(p => String(p.sku)));
+  const sel = new Map();
+  items.forEach(i => { const n = Math.floor(i.qty); if (known.has(String(i.sku)) && n >= 1) sel.set(String(i.sku), Math.min(10, n)); });
+  const prods = (cfg.products || []).filter(p => q.get("test") === "1" || !/^TEST-/.test(String(p.sku)) || sel.has(String(p.sku)));
+  const pn = p => (lang === "de" && p.name_de) || p.name;
+  const pd = p => (lang === "de" && p.desc_de) || p.desc || "";
+  // PBV / SECO FAQ (cycle 45): shipping shown right next to the product price.
+  const shipNote = cfg.shipping_chf > 0 ? `<span class="ship">${esc(T.plusship.replace("{s}", chf(Math.round(cfg.shipping_chf * 100))))}</span>` : "";
+  $("catalog").innerHTML = prods.map(p => {
+    const n = sel.get(String(p.sku)) || 0, im = img(p.image);
+    return `<article class="prod"><div class="thumb">${im ? `<img alt="" src="${esc(im)}">` : esc(pn(p).trim().charAt(0))}</div>` +
+      `<div class="pinfo"><h3>${esc(pn(p))}</h3>${pd(p) ? `<p class="pdesc">${esc(pd(p))}</p>` : ""}` +
+      `<p class="price">${chf(Math.round(p.price_chf * 100))}${shipNote}</p></div>` +
+      `<div class="qty" data-sku="${esc(p.sku)}"><button type="button" class="dec" aria-label="−"${n ? "" : " disabled"}>−</button>` +
+      `<output aria-live="polite">${n}</output><button type="button" class="inc" aria-label="+"${n >= 10 ? " disabled" : ""}>+</button></div></article>`;
+  }).join("");
+  const cur = () => [...sel].filter(([, n]) => n > 0).map(([sku, qty]) => ({ sku, qty }));
+  let seq = 0;
+  const refresh = async () => {
+    const my = ++seq, it = cur();
+    const u = new URLSearchParams(location.search);
+    u.set("items", it.map(i => `${i.sku}:${i.qty}`).join(",")); u.set("lang", lang);
+    history.replaceState(null, "", "?" + u.toString()); setSwitch(u);
+    buy.disabled = true; say("");
+    if (!it.length) { orderEl.innerHTML = `<p class="empty">${esc(T.empty)}</p>`; return; }
+    const o = await post({ brand, items: it, lang, quote: true }).catch(() => ({ error: "network" }));
+    if (my !== seq) return; // a newer selection is already being priced
+    if (o.error) {
+      orderEl.innerHTML = "";
+      say(o.error === "order above limit" ? T.limit.replace("{x}", cfg.max_goods_and_shipping_chf)
+        : o.error === "import charges" ? T.split : T.invalid);
+      return;
+    }
+    orderEl.innerHTML = "<table>" + o.lines.map(l =>
+      `<tr><td>${esc(l.name)}${l.sku ? " × " + l.qty : ""}</td><td class="r">${chf(l.unit_rappen * l.qty)}</td></tr>`).join("") +
+      `<tr class="total"><td>${esc(T.total)}</td><td class="r">${chf(o.total_rappen)}</td></tr></table>`;
     buy.disabled = false;
   };
-  document.querySelectorAll("#catalog select").forEach(s => s.onchange = () => { sel[s.dataset.sku] = Number(s.value); refresh(); });
-  refresh();
-  buy.onclick = () => {
-    if (!document.getElementById("terms").checked) { msg.className = "err"; msg.textContent = T.accept; return; }
-    msg.className = "info"; msg.textContent = T.demodone;
+  document.querySelectorAll(".qty").forEach(box => box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const sku = box.dataset.sku, n = Math.max(0, Math.min(10, (sel.get(sku) || 0) + (b.classList.contains("inc") ? 1 : -1)));
+    sel.set(sku, n); box.querySelector("output").textContent = n;
+    box.querySelector(".dec").disabled = n === 0; box.querySelector(".inc").disabled = n >= 10;
+    refresh();
+  }));
+  await refresh();
+  buy.onclick = async () => {
+    if (!$("terms").checked) { say(T.accept); return; }
+    buy.disabled = true; say("");
+    const r = await post({ brand, items: cur(), lang, accepted_terms: true }).catch(() => ({}));
+    if (r.demo) { say(T.demodone, true); buy.disabled = false; return; }
+    if (r.url) location.href = r.url; else { say(T.failed); buy.disabled = false; }
   };
 })();
 </script>

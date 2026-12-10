@@ -1,0 +1,27 @@
+{
+  "slug": "northwind",
+  "brand_name": "Northwind Nutrition",
+  "_demo": "FICTIONAL example brand and example prices for the public demo only. Not a client, not our price list.",
+  "theme": {
+    "primary": "#12352f",
+    "accent": "#d9825b",
+    "background": "#f6f1e9",
+    "surface": "#fffdf9",
+    "text": "#1d2321",
+    "muted": "#66706c",
+    "font": "\"Avenir Next\", Avenir, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "font_heading": "Georgia, \"Iowan Old Style\", \"Times New Roman\", serif",
+    "logo_url": "brands/northwind-logo.svg",
+    "radius": "16px"
+  },
+  "shipping_chf": 9.90,
+  "clearance_in_shipping": true,
+  "max_goods_and_shipping_chf": 190,
+  "all_in_only": true,
+  "products": [
+    {"sku": "NW-GREENS", "name": "Daily Greens, 250 g", "name_de": "Daily Greens, 250 g", "desc": "Greens powder, 25 servings", "desc_de": "Grünes Pulver, 25 Portionen", "price_chf": 44.90, "import_vat_rate": 0.026, "duty_chf": 0},
+    {"sku": "NW-COLL", "name": "Marine Collagen, 300 g", "name_de": "Meereskollagen, 300 g", "desc": "Unflavoured, 30 servings", "desc_de": "Neutral, 30 Portionen", "price_chf": 54.90, "import_vat_rate": 0.026, "duty_chf": 0},
+    {"sku": "NW-MAG", "name": "Magnesium Glycinate, 120 capsules", "name_de": "Magnesiumglycinat, 120 Kapseln", "desc": "Food supplement", "desc_de": "Nahrungsergänzungsmittel", "price_chf": 29.90, "import_vat_rate": 0.026, "duty_chf": 0},
+    {"sku": "NW-HYD", "name": "Electrolyte Sticks, 20 pack", "name_de": "Elektrolyt-Sticks, 20 Stück", "desc": "Lemon & sea salt", "desc_de": "Zitrone & Meersalz", "price_chf": 24.90, "import_vat_rate": 0.026, "duty_chf": 0}
+  ]
+}
