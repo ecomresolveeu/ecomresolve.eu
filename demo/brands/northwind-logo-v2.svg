@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" role="img" aria-label="Northwind Nutrition (fictional example brand)">
+  <circle cx="20" cy="20" r="17" fill="#12352f"/>
+  <path d="M20 7 L25 20 L20 33 L15 20 Z" fill="#d9825b"/>
+  <circle cx="20" cy="20" r="2.4" fill="#fffdf9"/>
+  <!-- Two-line wordmark (fix 2026-12-10, Fabian INBOX 20:00): NUTRITION sits on its own line under Northwind, both
+       starting at x=46, so no font fallback width can make them overlap. New filename (-v2) so cached copies of the old
+       inline wordmark are never shown. -->
+  <text x="46" y="21" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#12352f" letter-spacing="0.4">Northwind</text>
+  <text x="47" y="35" font-family="'Avenir Next', Avenir, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" fill="#d9825b" letter-spacing="3">NUTRITION</text>
+</svg>

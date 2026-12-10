@@ -11,7 +11,7 @@
     "muted": "#66706c",
     "font": "\"Avenir Next\", Avenir, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
     "font_heading": "Georgia, \"Iowan Old Style\", \"Times New Roman\", serif",
-    "logo_url": "brands/northwind-logo.svg",
+    "logo_url": "brands/northwind-logo-v2.svg",
     "radius": "16px"
   },
   "shipping_chf": 9.90,
