@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo: Swiss TWINT checkout by Ecomresolve</title>
+<!-- Demo only (Mara, cycle 49). Fictional example brand + example prices, no backend, no payment.
+     Mirrors site/checkout-app/public/index.html (catalogue mode, all_in_only pilot rule) so brands can see
+     what their Swiss customers would see. Keep in sync when the real checkout changes. -->
+<style>
+ :root{--primary:#1f3a2e;--accent:#e4002b}
+ body{font-family:system-ui,sans-serif;margin:0;background:#f6f6f6;color:#222}
+ .demo{background:#fff4c2;border-bottom:1px solid #e0c96b;padding:10px 24px;font-size:.92em}
+ .demo a{color:#222}
+ header{background:var(--primary);color:#fff;padding:16px 24px;display:flex;align-items:center;gap:16px}
+ header .logo{font-weight:700;background:#fff;color:var(--primary);padding:4px 8px;border-radius:4px}
+ header .lang{margin-left:auto;color:#fff;font-size:.9em}
+ main{max-width:720px;margin:24px auto;background:#fff;padding:24px;border-radius:8px}
+ .seller{border:2px solid var(--accent);padding:12px;border-radius:6px;margin-bottom:20px}
+ table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px solid #eee}td.r{text-align:right;white-space:nowrap}
+ .total td{font-weight:700;border-top:2px solid #222}
+ label{display:block;margin:14px 0 2px;font-size:.95em}
+ button{margin-top:20px;width:100%;padding:14px;background:var(--accent);color:#fff;border:0;border-radius:6px;font-size:1.1em;cursor:pointer}
+ button:disabled{opacity:.5;cursor:default}
+ footer{max-width:720px;margin:0 auto 40px;font-size:.8em;color:#555;padding:0 24px}
+ small{color:#666}.err{color:#b00020}.info{color:#1f3a2e}
+ .brandnote{max-width:720px;margin:0 auto 24px;font-size:.9em;color:#333;padding:0 24px}
+</style>
+</head>
+<body>
+<div class="demo" id="demobar"></div>
+<header><span class="logo">Example Brand</span><span data-t="head"></span><a class="lang" id="langswitch" href="#"></a></header>
+<main>
+ <div class="seller"><strong data-t="seller"></strong>, Ahtri tn 12, 15551 Tallinn, Estonia (reg. 17574828).<br>
+ <span data-t="buyfrom"></span> Example Brand.</div>
+ <h2 data-t="products"></h2>
+ <table id="catalog"></table>
+ <p><small data-t="pricenote"></small></p>
+ <h2 data-t="order"></h2>
+ <table id="order"></table>
+ <p><small data-t="note"></small></p>
+ <label><input type="checkbox" id="terms"> <span data-t="terms"></span></label>
+ <button id="buy" disabled data-t="button"></button>
+ <p id="msg" class="err"></p>
+ <p><small data-t="redirect"></small></p>
+</main>
+<div class="brandnote" data-t="brandnote"></div>
+<footer>Ecomresolve OÜ · Ahtri tn 12, 15551 Tallinn, Estonia · reg. 17574828 · ecomresolve.eu@gmail.com · <a href="/#company">Imprint</a> · <a href="/">ecomresolve.eu</a></footer>
+<script>
+(() => {
+  // Fictional example products and prices (CHF incl. VAT). Not a real brand, not our price list.
+  const P = [
+    { sku: "D1", en: "Example protein bars, box of 12", de: "Beispiel-Proteinriegel, Box à 12", price: 34.90 },
+    { sku: "D2", en: "Example vitamin D3 drops, 30 ml", de: "Beispiel-Vitamin-D3-Tropfen, 30 ml", price: 19.90 },
+    { sku: "D3", en: "Example electrolyte mix, 500 g", de: "Beispiel-Elektrolytmischung, 500 g", price: 29.90 }
+  ];
+  const SHIP = 9.90;
+  // Pilot rule (all_in_only): no order on which Swiss import VAT/duty would be levied. Food VAT 2.6 %, CHF 5 waiver
+  // -> refuse from about CHF 192 goods + shipping (simplified for the demo; real checkout computes per SKU incl. duty).
+  const LIMIT = 192;
+  const q = new URLSearchParams(location.search), ql = (q.get("lang") || "").toLowerCase();
+  const lang = ql === "de" || ql === "en" ? ql : ((navigator.language || "en").startsWith("de") ? "de" : "en");
+  const T = {
+    en: {
+      demobar: '<strong>Demo.</strong> Example brand and example prices. No order is placed and no payment is taken. This shows what a Swiss customer sees on the TWINT sales page Ecomresolve runs for a brand. <a href="/">Back to ecomresolve.eu</a>',
+      head: "Swiss TWINT checkout", seller: "Seller: Ecomresolve OÜ",
+      buyfrom: "You are buying from Ecomresolve OÜ. The goods are supplied and shipped by",
+      products: "Products", order: "Your order", total: "Total incl. all taxes and fees",
+      pricenote: "Prices in CHF. Shipping to Switzerland incl. customs clearance is charged once per order. Price + shipping is the final price: during the pilot we only accept orders on which no Swiss import VAT or duty is levied (amounts under CHF 5 per parcel are not collected by Swiss customs), so nothing is added and nothing is due at the door.",
+      note: "Delivery address and phone are entered on the next page.",
+      terms: "I accept the Terms of Sale of Ecomresolve OÜ and have read the returns and privacy information. (Linked in the live checkout.)",
+      button: "Buy from Ecomresolve OÜ and pay with TWINT", redirect: "You will be redirected to TWINT (via Stripe).",
+      plusship: "+ shipping {s} per order", empty: "Please choose at least one product.",
+      split: "During the pilot, this checkout only accepts orders on which no Swiss import VAT or duty is levied. Please reduce the quantity.",
+      accept: "Please accept the Terms of Sale first.",
+      demodone: "Demo: in the live checkout this button opens TWINT via Stripe. Nothing was ordered or paid.",
+      brandnote: "<strong>What the brand does:</strong> put a link such as “Pay with TWINT (Switzerland)” in its shop. Ecomresolve OÜ is the seller on this page and buys the goods from the brand at an agreed supply price. The brand ships the order as usual; its own checkout, card and PayPal stay unchanged. Interested? Email <a href=\"mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist\">ecomresolve.eu@gmail.com</a> with “TWINT checkout pilot” and your shop URL.",
+      other: "Deutsch" },
+    de: {
+      demobar: '<strong>Demo.</strong> Beispielmarke und Beispielpreise. Es wird nichts bestellt und nichts bezahlt. So sehen Schweizer Kundinnen und Kunden die TWINT-Verkaufsseite, die Ecomresolve für eine Marke betreibt. <a href="/">Zurück zu ecomresolve.eu</a>',
+      head: "Schweizer TWINT-Checkout", seller: "Verkäuferin: Ecomresolve OÜ",
+      buyfrom: "Sie kaufen bei Ecomresolve OÜ. Die Ware wird geliefert und versandt von",
+      products: "Produkte", order: "Ihre Bestellung", total: "Total inkl. aller Steuern und Gebühren",
+      pricenote: "Preise in CHF. Der Versand in die Schweiz inkl. Verzollung wird einmal pro Bestellung berechnet. Preis + Versand ist der Endpreis: Während des Piloten nehmen wir nur Bestellungen an, auf denen keine Schweizer Einfuhr-MWST und kein Zoll erhoben wird (Beträge unter CHF 5 pro Sendung erhebt der Zoll nicht). Es kommt nichts dazu, und an der Tür ist nichts zu bezahlen.",
+      note: "Lieferadresse und Telefon geben Sie auf der nächsten Seite ein.",
+      terms: "Ich akzeptiere die AGB der Ecomresolve OÜ und habe die Informationen zur Rückgabe und zum Datenschutz gelesen. (Im echten Checkout verlinkt.)",
+      button: "Bei Ecomresolve OÜ kaufen und mit TWINT bezahlen", redirect: "Sie werden zu TWINT (über Stripe) weitergeleitet.",
+      plusship: "zzgl. Versand {s} pro Bestellung", empty: "Bitte wählen Sie mindestens ein Produkt.",
+      split: "Während des Piloten nimmt dieser Checkout nur Bestellungen an, auf denen keine Schweizer Einfuhr-MWST und kein Zoll erhoben wird. Bitte reduzieren Sie die Menge.",
+      accept: "Bitte akzeptieren Sie zuerst die AGB.",
+      demodone: "Demo: Im echten Checkout öffnet dieser Button TWINT über Stripe. Es wurde nichts bestellt oder bezahlt.",
+      brandnote: "<strong>Was die Marke tut:</strong> einen Link wie „Mit TWINT bezahlen (Schweiz)“ in ihren Shop setzen. Verkäuferin auf dieser Seite ist Ecomresolve OÜ; sie kauft die Ware zu einem vereinbarten Lieferpreis bei der Marke ein. Die Marke versendet wie gewohnt; ihr eigener Checkout, Karte und PayPal bleiben unverändert. Interesse? E-Mail an <a href=\"mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist\">ecomresolve.eu@gmail.com</a> mit „TWINT checkout pilot“ und Ihrer Shop-URL.",
+      other: "English" }
+  }[lang];
+  document.documentElement.lang = lang;
+  const html = new Set(["demobar", "brandnote"]);
+  document.querySelectorAll("[data-t]").forEach(e => { if (html.has(e.dataset.t)) e.innerHTML = T[e.dataset.t]; else e.textContent = T[e.dataset.t]; });
+  document.getElementById("demobar").innerHTML = T.demobar;
+  const ls = document.getElementById("langswitch"); ls.textContent = T.other; ls.href = "?lang=" + (lang === "de" ? "en" : "de");
+  const chf = x => "CHF " + x.toFixed(2);
+  const msg = document.getElementById("msg"), buy = document.getElementById("buy"), orderEl = document.getElementById("order");
+  const sel = {};
+  const opts = Array.from({ length: 11 }, (_, k) => `<option value="${k}">${k}</option>`).join("");
+  document.getElementById("catalog").innerHTML = P.map(p =>
+    `<tr><td>${p[lang]}</td><td class="r">${chf(p.price)}<br><small>${T.plusship.replace("{s}", chf(SHIP))}</small></td>` +
+    `<td class="r"><select data-sku="${p.sku}" aria-label="qty">${opts}</select></td></tr>`).join("");
+  const refresh = () => {
+    msg.className = "err"; msg.textContent = ""; buy.disabled = true;
+    const lines = P.filter(p => sel[p.sku] > 0).map(p => ({ name: p[lang], qty: sel[p.sku], sum: p.price * sel[p.sku] }));
+    if (!lines.length) { orderEl.innerHTML = ""; msg.textContent = T.empty; return; }
+    const total = lines.reduce((a, l) => a + l.sum, 0) + SHIP;
+    if (total >= LIMIT) { orderEl.innerHTML = ""; msg.textContent = T.split; return; }
+    orderEl.innerHTML = lines.map(l => `<tr><td>${l.name} × ${l.qty}</td><td class="r">${chf(l.sum)}</td></tr>`).join("") +
+      `<tr><td>${lang === "de" ? "Versand in die Schweiz inkl. Verzollung" : "Shipping to Switzerland incl. customs clearance"}</td><td class="r">${chf(SHIP)}</td></tr>` +
+      `<tr class="total"><td>${T.total}</td><td class="r">${chf(total)}</td></tr>`;
+    buy.disabled = false;
+  };
+  document.querySelectorAll("#catalog select").forEach(s => s.onchange = () => { sel[s.dataset.sku] = Number(s.value); refresh(); });
+  refresh();
+  buy.onclick = () => {
+    if (!document.getElementById("terms").checked) { msg.className = "err"; msg.textContent = T.accept; return; }
+    msg.className = "info"; msg.textContent = T.demodone;
+  };
+})();
+</script>
+</body>
+</html>
