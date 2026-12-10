@@ -176,7 +176,7 @@ window.ER_CHECKOUT = {
 
   let cfg;
   try {
-    cfg = await fetch(C.demo ? C.brandJson : `/brands/${encodeURIComponent(brand)}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+    cfg = await fetch(C.demo ? C.brandJson : `/brands/${encodeURIComponent(brand)}.json`, {cache: "no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
   } catch (e) { say(T.invalid); $("sellerline").textContent = T.seller.replace("{b}", "—"); return; }
 
   // Theme (only safe values: hex colours, plain font stacks, https or /brands/ image paths)
