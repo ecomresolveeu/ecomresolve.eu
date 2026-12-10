@@ -19,7 +19,8 @@
  header.shop{background:var(--surface);border-bottom:1px solid rgba(0,0,0,.08)}
  .hd{display:flex;align-items:center;gap:16px;min-height:68px}
  .brand{display:flex;align-items:center;text-decoration:none;color:var(--primary);font-family:var(--font-heading);font-weight:700;font-size:1.3rem;letter-spacing:.01em}
- .brand img{height:36px;width:auto;display:block}
+ .brand{flex-shrink:0;min-width:0}
+ .brand img{height:36px;width:auto;max-width:100%;display:block}
  .hdr-r{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:.85rem;color:var(--muted)}
  .hdr-r a{color:var(--text);text-decoration:none}
  .hdr-r a:hover{text-decoration:underline}
