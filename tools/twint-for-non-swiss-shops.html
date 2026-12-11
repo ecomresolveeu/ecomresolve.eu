@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a US, Canadian or Australian shop accept TWINT? | Ecomresolve</title>
+<meta name="description" content="Stripe and Shopify Payments do not offer TWINT to business accounts in the US, Canada, Australia or New Zealand. Which countries qualify, and what your options are. With official sources.">
+<link rel="canonical" href="https://ecomresolve.eu/tools/twint-for-non-swiss-shops.html">
+<!-- Mara, 2026-12-11. Facts checked that day: docs.stripe.com/payments/twint, Shopify Help Center TWINT page,
+     docs.global-e.com payment methods. Re-check before changing the country lists. No Ecomresolve prices here. -->
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f6f6f6;color:#222;line-height:1.5}
+ header{background:#103f3c;color:#fff;padding:16px 24px}header a{color:#fff;text-decoration:none;font-weight:700}
+ main{max-width:760px;margin:24px auto;background:#fff;padding:24px 28px;border-radius:8px;overflow-wrap:break-word}
+ h1{font-size:1.6em;line-height:1.25;margin-top:0}h2{font-size:1.2em;margin-top:28px}
+ table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:7px 8px 7px 0;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+ .box{background:#f1f6f5;border-left:4px solid #103f3c;padding:12px 16px;margin:18px 0}
+ .src{color:#555;font-size:.88em}
+ .cta{display:inline-block;margin-top:8px;background:#c8703a;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none}
+ footer{max-width:760px;margin:0 auto 40px;font-size:.8em;color:#555;padding:0 24px}
+</style>
+</head>
+<body>
+<header><a href="/">Ecomresolve</a></header>
+<main>
+<h1>Can a US, Canadian or Australian shop accept TWINT?</h1>
+<div class="box"><strong>Short answer:</strong> not through its own Stripe or Shopify Payments account. Both offer TWINT, the Swiss mobile payment app, only to business accounts in certain European countries.</div>
+
+<h2>Who can switch TWINT on</h2>
+<table>
+ <tr><th>Your business account is in</th><th>Stripe</th><th>Shopify Payments</th></tr>
+ <tr><td>Switzerland, EU countries listed by the provider, Liechtenstein, Norway</td><td>Yes</td><td>Yes</td></tr>
+ <tr><td>United Kingdom, Gibraltar</td><td>Yes</td><td>Not listed</td></tr>
+ <tr><td>United States, Canada, Australia, New Zealand, Japan, Singapore, Hong Kong</td><td>Not listed</td><td>Not listed</td></tr>
+</table>
+<p class="src">The country lists differ slightly between the two providers, so check yours in the sources below. Being in a listed country is not enough on its own: both also require, among other things, prices in CHF and your legal business details on the website.</p>
+
+<h2>Your options if you are not listed</h2>
+<ol>
+ <li><strong>A company of your own in a listed country</strong>, with its own payment account there. This means company, tax and accounting obligations in that country.</li>
+ <li><strong>A large cross-border platform</strong> that sells to your customers as merchant of record. Global-e, for example, lists TWINT among its payment methods. Ask about minimum volumes and terms.</li>
+ <li><strong>Another payment provider.</strong> We have only checked Stripe and Shopify Payments. Other providers set their own rules, so ask them directly whether they accept your country.</li>
+ <li><strong>A smaller reseller</strong> that sells your products to Swiss customers in its own name. This is what we are piloting (below).</li>
+</ol>
+
+<h2>Do not forget the charges at the door</h2>
+<p>TWINT solves how the customer pays you, not what the parcel costs on arrival. Postal parcels from outside the EU can attract import VAT and a clearance fee. <a href="swiss-import-fee-check.html">Check what your Swiss customer pays at the door</a>.</p>
+
+<div class="box">
+<strong>What we are piloting:</strong> a separate Swiss sales page run by us. The customer pays one all-in CHF price with TWINT and nothing is due at the door. Ecomresolve OÜ is the seller, and you ship as usual. Your card and PayPal sales stay with you. How your shop may point customers to the page depends on your shop platform's terms (Shopify, for instance, requires its own checkout for your store's sales). We are testing with one brand and taking a short waitlist.<br>
+<a class="cta" href="/demo/twint-checkout.html">See the demo page</a>
+&nbsp; <a href="mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist">Join the waitlist by email</a>
+</div>
+
+<h2>Sources</h2>
+<p class="src">Checked 11 December 2026: <a href="https://docs.stripe.com/payments/twint">Stripe, TWINT payments</a> (account eligibility); <a href="https://help.shopify.com/en/manual/payments/shopify-payments/local-payment-methods/twint">Shopify Help Center, TWINT local payment method</a>; <a href="https://docs.global-e.com/payment-methods-386962">Global-e Docs, Payment Methods</a>. Providers can change their rules at any time. We are not affiliated with TWINT, Stripe, Shopify or Global-e. General information, not legal or tax advice.</p>
+
+<h2 lang="de">Kurz auf Deutsch</h2>
+<p lang="de">Stripe und Shopify Payments bieten TWINT nur Geschäftskonten in bestimmten europäischen Ländern an (Stripe auch im Vereinigten Königreich). Shops mit Konto in den USA, Kanada, Australien oder Neuseeland stehen nicht auf den Listen. Möglich sind eine eigene Gesellschaft in einem gelisteten Land, ein grosser Cross-Border-Anbieter oder ein Wiederverkäufer, der in eigenem Namen verkauft. Letzteres testen wir gerade. <a href="/demo/twint-checkout.html?lang=de">Zur Demo</a></p>
+</main>
+<footer>Ecomresolve OÜ · Ahtri tn 12, 15551 Tallinn, Estonia · reg. 17574828 · ecomresolve.eu@gmail.com · <a href="/#imprint">Imprint</a> · <a href="/#privacy">Privacy</a> · <a href="/">ecomresolve.eu</a></footer>
+</body>
+</html>
