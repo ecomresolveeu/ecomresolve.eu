@@ -22,6 +22,8 @@ export function priceOrder(brand, rawItems, lang = "en") {
     if (!p || !(qty >= 1 && qty <= 10) || !(p.price_chf > 0)) return { error: "invalid item" };
     const rate = Number(p.import_vat_rate);
     if (!(rate === 0.026 || rate === 0.081)) return { error: "product not configured" };
+    if (brand.require_product_info === true && rate === 0.026 &&
+        !(p.info_de && p.info_de.ingredients && p.info_de.producer)) return { error: "product not configured" };
     const unit = Math.round(p.price_chf * 100);
     goods += unit * qty;
     vatOnGoods += unit * qty * rate;
