@@ -71,7 +71,7 @@
 <body>
 <div class="demo" id="demobar" hidden></div>
 <header class="shop"><div class="wrap hd"><a class="brand" id="brandlink"><span id="logo"></span></a>
- <div class="hdr-r"><span class="region" data-t="region"></span><a id="back" hidden></a><a id="langswitch" href="#"></a></div></div></header>
+ <div class="hdr-r"><a id="homeback" href="/">← ecomresolve.eu</a><span class="region" data-t="region"></span><a id="back" hidden></a><a id="langswitch" href="#"></a></div></div></header>
 <main class="wrap grid">
  <section>
   <p class="eyebrow" data-t="eyebrow"></p>
@@ -98,11 +98,11 @@ window.ER_CHECKOUT = {
   demo: true, brand: "northwind", brandJson: "brands/northwind.json", pricing: "./pricing.js",
   text: {
     en: {
-      demobar: '<strong>Demo</strong> · Fictional example brand and example prices. Nothing is ordered or paid. This is how a brand’s Swiss TWINT checkout page looks when Ecomresolve runs it. <a href="/">ecomresolve.eu</a> · <a href="?lang=de">Deutsch</a>',
+      demobar: '<strong>Demo</strong> · Fictional example brand and example prices. Nothing is ordered or paid. This is how a brand’s Swiss TWINT checkout page looks when Ecomresolve runs it. <a href="/"><strong>← Back to ecomresolve.eu</strong></a> · <a href="?lang=de">Deutsch</a>',
       brandnote: '<strong>How it works for the brand:</strong> the brand links to this page from its shop (e.g. “Pay with TWINT – Switzerland”). The page carries the brand’s logo, colours and fonts. Ecomresolve OÜ is the seller on this page and buys the goods from the brand at an agreed supply price; the brand ships the order as usual. Its own checkout, cards and PayPal stay unchanged. Interested? Email <a href="mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist">ecomresolve.eu@gmail.com</a> with “TWINT checkout pilot” and your shop URL.',
       demodone: "Demo: in the live checkout this button opens TWINT (via Stripe). Nothing was ordered or paid." },
     de: {
-      demobar: '<strong>Demo</strong> · Fiktive Beispielmarke und Beispielpreise. Es wird nichts bestellt und nichts bezahlt. So sieht die Schweizer TWINT-Checkout-Seite einer Marke aus, wenn Ecomresolve sie betreibt. <a href="/">ecomresolve.eu</a> · <a href="?lang=en">English</a>',
+      demobar: '<strong>Demo</strong> · Fiktive Beispielmarke und Beispielpreise. Es wird nichts bestellt und nichts bezahlt. So sieht die Schweizer TWINT-Checkout-Seite einer Marke aus, wenn Ecomresolve sie betreibt. <a href="/"><strong>← Zurück zu ecomresolve.eu</strong></a> · <a href="?lang=en">English</a>',
       brandnote: '<strong>So funktioniert es für die Marke:</strong> Die Marke verlinkt diese Seite aus ihrem Shop (z. B. „Mit TWINT bezahlen – Schweiz“). Die Seite trägt Logo, Farben und Schrift der Marke. Verkäuferin auf dieser Seite ist Ecomresolve OÜ; sie kauft die Ware zu einem vereinbarten Lieferpreis bei der Marke ein, die Marke versendet wie gewohnt. Ihr eigener Checkout, Karte und PayPal bleiben unverändert. Interesse? E-Mail an <a href="mailto:ecomresolve.eu@gmail.com?subject=TWINT%20checkout%20pilot%20waitlist">ecomresolve.eu@gmail.com</a> mit „TWINT checkout pilot“ und Ihrer Shop-URL.',
       demodone: "Demo: Im echten Checkout öffnet dieser Button TWINT (über Stripe). Es wurde nichts bestellt oder bezahlt." }
   }
